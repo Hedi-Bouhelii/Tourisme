@@ -1,0 +1,69 @@
+# Requêtes SPARQL du mini-projet : Tourisme et patrimoine en Tunisie
+# Toutes testées avec Apache Jena sur tourisme.ttl (résultats observés en commentaire).
+PREFIX tn:   <http://example.org/tourisme#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+# ---------------------------------------------------------------
+# Q1. Sites touristiques avec leur ville, année UNESCO et prix (OPTIONAL + chemin)
+#     Sans inférence : 0 résultat. Avec inférence RDFS (R1 + R3) : 10.
+SELECT ?site ?nom ?ville ?unesco ?prix WHERE {
+  ?site a tn:SiteTouristique ; rdfs:label ?nom .
+  OPTIONAL { ?site tn:seTrouveA/rdfs:label ?ville . FILTER(lang(?ville) = "fr") }
+  OPTIONAL { ?site tn:inscritUnesco ?unesco }
+  OPTIONAL { ?site tn:prixEntree ?prix }
+} ORDER BY ?nom
+
+# ---------------------------------------------------------------
+# Q2. Sites inscrits à l'UNESCO avant 1990 (FILTER sur une date + tri)
+#     5 résultats : El Jem, Médina de Tunis, Carthage (1979), Kairouan, Médina de Sousse (1988).
+SELECT ?site ?nom ?annee WHERE {
+  ?site rdfs:label ?nom ; tn:inscritUnesco ?annee .
+  FILTER(YEAR(?annee) < 1990)
+} ORDER BY ?annee ?nom
+
+# ---------------------------------------------------------------
+# Q3. Note moyenne et nombre d'avis par lieu (AVG, COUNT, GROUP BY, HAVING)
+SELECT ?lieu ?nom (AVG(?n) AS ?moyenne) (COUNT(?avis) AS ?nbAvis) WHERE {
+  ?avis tn:portesur ?lieu ; tn:note ?n .
+  ?lieu rdfs:label ?nom .
+} GROUP BY ?lieu ?nom
+  HAVING (COUNT(?avis) >= 1)
+  ORDER BY DESC(?moyenne)
+
+# ---------------------------------------------------------------
+# Q4. Hébergements à moins de 200 DT la nuit, 3 étoiles ou plus (FILTER combiné, BIND, COALESCE)
+#     Avec inférence : Hôtel L'Olivier (110), Hôtel Jasmin (180).
+SELECT ?h ?nom ?ville ?prix ?etoiles WHERE {
+  ?h a tn:Hebergement ; rdfs:label ?nom ; tn:prixNuit ?prix ;
+     tn:seTrouveA/rdfs:label ?ville .
+  FILTER(lang(?ville) = "fr")
+  OPTIONAL { ?h tn:nombreEtoiles ?e }
+  BIND(COALESCE(?e, 0) AS ?etoiles)
+  FILTER(?prix <= 200 && ?etoiles >= 3)
+} ORDER BY ?prix
+
+# ---------------------------------------------------------------
+# Q5. Guides parlant anglais et leurs circuits (regex insensible à la casse, GROUP_CONCAT)
+#     Sans inférence : Sami seulement. Avec inférence : Sami et Karim (Karim typé Guide par R5).
+SELECT ?guide ?nom (GROUP_CONCAT(DISTINCT ?l; separator=", ") AS ?langues) ?circuit WHERE {
+  ?guide a tn:Guide ; foaf:name ?nom ; tn:langueParlee ?l .
+  OPTIONAL { ?c tn:guidePar ?guide ; rdfs:label ?circuit }
+  FILTER EXISTS { ?guide tn:langueParlee ?x . FILTER regex(?x, "anglais", "i") }
+} GROUP BY ?guide ?nom ?circuit ORDER BY ?nom
+
+# ---------------------------------------------------------------
+# Q6. Lieux du gouvernorat de Tunis (chemin site -> ville -> gouvernorat)
+#     4 résultats : Hôtel Bab Medina, Médina de Tunis, Musée du Bardo, Carthage.
+SELECT ?lieu ?nom ?type WHERE {
+  ?lieu tn:seTrouveA/tn:dansGouvernorat tn:GouvTunis ; rdfs:label ?nom ; a ?type .
+  FILTER(?type IN (tn:SiteArcheologique, tn:SiteReligieux, tn:Musee, tn:Medina,
+                   tn:Plage, tn:Hotel, tn:MaisonDHotes))
+} ORDER BY ?type ?nom
+
+# ---------------------------------------------------------------
+# Q7. Lieux fréquentés par Emma (propriété générale tn:aFrequente)
+#     Sans inférence : 0. Avec inférence (R2) : 4 lieux.
+SELECT ?lieu ?nom WHERE {
+  tn:Emma tn:aFrequente ?lieu . ?lieu rdfs:label ?nom .
+} ORDER BY ?nom

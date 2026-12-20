@@ -1,0 +1,157 @@
+# =====================================================================
+#  Mini-projet Web sémantique : Tourisme et patrimoine en Tunisie
+#  Vocabulaire RDFS (tn:) + données d'exemple.
+#  Les hôtels, guides, touristes, prix et avis sont FICTIFS.
+#  Années UNESCO et coordonnées (approximatives) : données réelles.
+# =====================================================================
+@prefix tn:   <http://example.org/tourisme#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix dbr:  <http://dbpedia.org/resource/> .
+
+# ------------------------------- CLASSES -------------------------------
+tn:Lieu               a rdfs:Class ; rdfs:label "Lieu"@fr .
+tn:Gouvernorat        a rdfs:Class ; rdfs:subClassOf tn:Lieu ; rdfs:label "Gouvernorat"@fr .
+tn:Ville              a rdfs:Class ; rdfs:subClassOf tn:Lieu ; rdfs:label "Ville"@fr .
+tn:SiteTouristique    a rdfs:Class ; rdfs:subClassOf tn:Lieu ; rdfs:label "Site touristique"@fr .
+tn:SiteArcheologique  a rdfs:Class ; rdfs:subClassOf tn:SiteTouristique ; rdfs:label "Site archéologique"@fr .
+tn:SiteReligieux      a rdfs:Class ; rdfs:subClassOf tn:SiteTouristique ; rdfs:label "Site religieux"@fr .
+tn:Musee              a rdfs:Class ; rdfs:subClassOf tn:SiteTouristique ; rdfs:label "Musée"@fr .
+tn:Medina             a rdfs:Class ; rdfs:subClassOf tn:SiteTouristique ; rdfs:label "Médina"@fr .
+tn:Plage              a rdfs:Class ; rdfs:subClassOf tn:SiteTouristique ; rdfs:label "Plage"@fr .
+tn:Hebergement        a rdfs:Class ; rdfs:subClassOf tn:Lieu ; rdfs:label "Hébergement"@fr .
+tn:Hotel              a rdfs:Class ; rdfs:subClassOf tn:Hebergement ; rdfs:label "Hôtel"@fr .
+tn:MaisonDHotes       a rdfs:Class ; rdfs:subClassOf tn:Hebergement ; rdfs:label "Maison d'hôtes"@fr .
+tn:Touriste           a rdfs:Class ; rdfs:subClassOf foaf:Person ; rdfs:label "Touriste"@fr .
+tn:Guide              a rdfs:Class ; rdfs:subClassOf foaf:Person ; rdfs:label "Guide"@fr .
+tn:Circuit            a rdfs:Class ; rdfs:label "Circuit touristique"@fr .
+tn:Avis               a rdfs:Class ; rdfs:label "Avis"@fr .
+
+# ------------------------------ PROPRIÉTÉS -----------------------------
+# Localisation : une propriété générale et deux sous-propriétés
+tn:situeDans       a rdf:Property ; rdfs:domain tn:Lieu ;  rdfs:range tn:Lieu .
+tn:seTrouveA       a rdf:Property ; rdfs:subPropertyOf tn:situeDans ;
+                   rdfs:domain tn:Lieu ;  rdfs:range tn:Ville .
+tn:dansGouvernorat a rdf:Property ; rdfs:subPropertyOf tn:situeDans ;
+                   rdfs:domain tn:Ville ; rdfs:range tn:Gouvernorat .
+
+# Fréquentation : une propriété générale et deux sous-propriétés
+tn:aFrequente  a rdf:Property ; rdfs:domain tn:Touriste ; rdfs:range tn:Lieu .
+tn:aVisite     a rdf:Property ; rdfs:subPropertyOf tn:aFrequente ;
+               rdfs:domain tn:Touriste ; rdfs:range tn:SiteTouristique .
+tn:aSejourneA  a rdf:Property ; rdfs:subPropertyOf tn:aFrequente ;
+               rdfs:domain tn:Touriste ; rdfs:range tn:Hebergement .
+
+# Caractéristiques
+tn:inscritUnesco   a rdf:Property ; rdfs:domain tn:SiteTouristique ; rdfs:range xsd:gYear .
+tn:prixEntree      a rdf:Property ; rdfs:domain tn:SiteTouristique ; rdfs:range xsd:decimal .
+tn:prixNuit        a rdf:Property ; rdfs:domain tn:Hebergement ;     rdfs:range xsd:decimal .
+tn:nombreEtoiles   a rdf:Property ; rdfs:domain tn:Hotel ;           rdfs:range xsd:integer .
+tn:population      a rdf:Property ; rdfs:domain tn:Ville ;           rdfs:range xsd:integer .
+tn:nationalite     a rdf:Property ; rdfs:domain tn:Touriste ;        rdfs:range xsd:string .
+tn:langueParlee    a rdf:Property ; rdfs:domain tn:Guide ;           rdfs:range xsd:string .
+
+# Circuits et avis
+tn:guidePar      a rdf:Property ; rdfs:domain tn:Circuit ; rdfs:range tn:Guide .
+tn:inclut        a rdf:Property ; rdfs:domain tn:Circuit ; rdfs:range tn:SiteTouristique .
+tn:dureeJours    a rdf:Property ; rdfs:domain tn:Circuit ; rdfs:range xsd:integer .
+tn:ecritPar      a rdf:Property ; rdfs:domain tn:Avis ;    rdfs:range tn:Touriste .
+tn:portesur      a rdf:Property ; rdfs:domain tn:Avis ;    rdfs:range tn:Lieu .
+tn:note          a rdf:Property ; rdfs:domain tn:Avis ;    rdfs:range xsd:integer .
+tn:commentaire   a rdf:Property ; rdfs:domain tn:Avis ;    rdfs:range xsd:string .
+
+# Vocabulaires réutilisés : foaf:Person, foaf:name, foaf:homepage,
+# geo:lat, geo:long (WGS84), rdfs:label, rdfs:seeAlso vers DBpedia.
+
+# ------------------------------- DONNÉES -------------------------------
+# Gouvernorats
+tn:GouvTunis    a tn:Gouvernorat ; rdfs:label "Gouvernorat de Tunis"@fr .
+tn:GouvNabeul   a tn:Gouvernorat ; rdfs:label "Gouvernorat de Nabeul"@fr .
+tn:GouvSousse   a tn:Gouvernorat ; rdfs:label "Gouvernorat de Sousse"@fr .
+tn:GouvMahdia   a tn:Gouvernorat ; rdfs:label "Gouvernorat de Mahdia"@fr .
+tn:GouvKairouan a tn:Gouvernorat ; rdfs:label "Gouvernorat de Kairouan"@fr .
+tn:GouvBeja     a tn:Gouvernorat ; rdfs:label "Gouvernorat de Béja"@fr .
+tn:GouvMedenine a tn:Gouvernorat ; rdfs:label "Gouvernorat de Médenine"@fr .
+
+# Villes
+tn:Tunis      a tn:Ville ; rdfs:label "Tunis"@fr, "تونس"@ar ; tn:dansGouvernorat tn:GouvTunis ;
+              tn:population 1056247 ; rdfs:seeAlso dbr:Tunis .
+tn:Carthage   a tn:Ville ; rdfs:label "Carthage"@fr ; tn:dansGouvernorat tn:GouvTunis .
+tn:Hammamet   a tn:Ville ; rdfs:label "Hammamet"@fr ; tn:dansGouvernorat tn:GouvNabeul .
+tn:Sousse     a tn:Ville ; rdfs:label "Sousse"@fr, "سوسة"@ar ; tn:dansGouvernorat tn:GouvSousse ;
+              tn:population 271428 ; rdfs:seeAlso dbr:Sousse .
+tn:ElJem      a tn:Ville ; rdfs:label "El Jem"@fr ; tn:dansGouvernorat tn:GouvMahdia .
+tn:Kairouan   a tn:Ville ; rdfs:label "Kairouan"@fr, "القيروان"@ar ; tn:dansGouvernorat tn:GouvKairouan .
+tn:Teboursouk a tn:Ville ; rdfs:label "Téboursouk"@fr ; tn:dansGouvernorat tn:GouvBeja .
+tn:HoumtSouk  a tn:Ville ; rdfs:label "Houmt Souk"@fr ; tn:dansGouvernorat tn:GouvMedenine .
+
+# Sites touristiques (typés par leur sous-classe uniquement)
+tn:SiteCarthage a tn:SiteArcheologique ; rdfs:label "Site archéologique de Carthage"@fr ;
+    tn:seTrouveA tn:Carthage ; tn:inscritUnesco "1979"^^xsd:gYear ; tn:prixEntree 12.0 ;
+    geo:lat 36.853 ; geo:long 10.323 ; rdfs:seeAlso dbr:Carthage .
+tn:AmphitheatreElJem a tn:SiteArcheologique ; rdfs:label "Amphithéâtre d'El Jem"@fr ;
+    tn:seTrouveA tn:ElJem ; tn:inscritUnesco "1979"^^xsd:gYear ; tn:prixEntree 12.0 ;
+    geo:lat 35.296 ; geo:long 10.707 .
+tn:Dougga a tn:SiteArcheologique ; rdfs:label "Dougga"@fr ;
+    tn:seTrouveA tn:Teboursouk ; tn:inscritUnesco "1997"^^xsd:gYear ; tn:prixEntree 10.0 ;
+    geo:lat 36.423 ; geo:long 9.220 .
+tn:GrandeMosqueeKairouan a tn:SiteReligieux ; rdfs:label "Grande Mosquée de Kairouan"@fr ;
+    tn:seTrouveA tn:Kairouan ; tn:inscritUnesco "1988"^^xsd:gYear ;
+    geo:lat 35.681 ; geo:long 10.104 .
+tn:MuseeBardo a tn:Musee ; rdfs:label "Musée national du Bardo"@fr ;
+    tn:seTrouveA tn:Tunis ; tn:prixEntree 13.0 ; geo:lat 36.809 ; geo:long 10.134 .
+tn:MuseeSousse a tn:Musee ; rdfs:label "Musée archéologique de Sousse"@fr ;
+    tn:seTrouveA tn:Sousse ; tn:prixEntree 10.0 .
+tn:MedinaTunis a tn:Medina ; rdfs:label "Médina de Tunis"@fr ;
+    tn:seTrouveA tn:Tunis ; tn:inscritUnesco "1979"^^xsd:gYear ; geo:lat 36.798 ; geo:long 10.170 .
+tn:MedinaSousse a tn:Medina ; rdfs:label "Médina de Sousse"@fr ;
+    tn:seTrouveA tn:Sousse ; tn:inscritUnesco "1988"^^xsd:gYear .
+tn:PlageYasmine a tn:Plage ; rdfs:label "Plage de Yasmine Hammamet"@fr ; tn:seTrouveA tn:Hammamet .
+tn:PlageSidiMahrez a tn:Plage ; rdfs:label "Plage de Sidi Mahrez"@fr ; tn:seTrouveA tn:HoumtSouk .
+
+# Hébergements (fictifs)
+tn:HotelJasmin   a tn:Hotel ; rdfs:label "Hôtel Jasmin"@fr ; tn:seTrouveA tn:Hammamet ;
+                 tn:nombreEtoiles 4 ; tn:prixNuit 180.0 .
+tn:HotelOlivier  a tn:Hotel ; rdfs:label "Hôtel L'Olivier"@fr ; tn:seTrouveA tn:Sousse ;
+                 tn:nombreEtoiles 3 ; tn:prixNuit 110.0 .
+tn:HotelMedina   a tn:Hotel ; rdfs:label "Hôtel Bab Medina"@fr ; tn:seTrouveA tn:Tunis ;
+                 tn:nombreEtoiles 5 ; tn:prixNuit 320.0 .
+tn:DarYasmina    a tn:MaisonDHotes ; rdfs:label "Dar Yasmina"@fr ; tn:seTrouveA tn:HoumtSouk ;
+                 tn:prixNuit 150.0 .
+tn:DarKairouan   a tn:MaisonDHotes ; rdfs:label "Dar Kairouan"@fr ; tn:seTrouveA tn:Kairouan ;
+                 tn:prixNuit 95.0 .
+
+# Guides (fictifs)
+tn:GuideSami  a tn:Guide ; foaf:name "Sami Ben Ali" ; tn:langueParlee "français", "anglais" .
+tn:GuideLeila a tn:Guide ; foaf:name "Leila Trabelsi" ; tn:langueParlee "français", "italien", "arabe" .
+# Guide volontairement NON typé : R5/R6 le typeront Guide puis foaf:Person
+tn:GuideKarim foaf:name "Karim Haddad" ; tn:langueParlee "anglais", "allemand" .
+
+# Circuits (fictifs)
+tn:CircuitAntique a tn:Circuit ; rdfs:label "La Tunisie antique"@fr ; tn:dureeJours 4 ;
+    tn:guidePar tn:GuideSami ; tn:inclut tn:SiteCarthage, tn:AmphitheatreElJem, tn:Dougga .
+tn:CircuitSpirituel a tn:Circuit ; rdfs:label "Médinas et lieux saints"@fr ; tn:dureeJours 3 ;
+    tn:guidePar tn:GuideLeila ; tn:inclut tn:MedinaTunis, tn:GrandeMosqueeKairouan, tn:MedinaSousse .
+tn:CircuitMusees a tn:Circuit ; rdfs:label "Musées et mosaïques"@fr ; tn:dureeJours 2 ;
+    tn:guidePar tn:GuideKarim ; tn:inclut tn:MuseeBardo, tn:MuseeSousse .
+
+# Touristes (fictifs)
+tn:Emma  a tn:Touriste ; foaf:name "Emma Rossi" ; tn:nationalite "italienne" ;
+    tn:aVisite tn:SiteCarthage, tn:MuseeBardo, tn:MedinaTunis ; tn:aSejourneA tn:HotelMedina .
+tn:Lukas a tn:Touriste ; foaf:name "Lukas Weber" ; tn:nationalite "allemande" ;
+    tn:aVisite tn:AmphitheatreElJem, tn:MedinaSousse ; tn:aSejourneA tn:HotelOlivier .
+tn:Ines  a tn:Touriste ; foaf:name "Inès Martin" ; tn:nationalite "française" ;
+    tn:aVisite tn:PlageSidiMahrez ; tn:aSejourneA tn:DarYasmina .
+tn:Yuki  a tn:Touriste ; foaf:name "Yuki Tanaka" ; tn:nationalite "japonaise" ;
+    tn:aVisite tn:GrandeMosqueeKairouan, tn:Dougga ; tn:aSejourneA tn:DarKairouan .
+
+# Avis (fictifs) : non typés, R5 les typera tn:Avis
+tn:Avis1 tn:ecritPar tn:Emma  ; tn:portesur tn:MuseeBardo ; tn:note 5 ; tn:commentaire "Mosaïques magnifiques" .
+tn:Avis2 tn:ecritPar tn:Emma  ; tn:portesur tn:HotelMedina ; tn:note 4 ; tn:commentaire "Très bien situé" .
+tn:Avis3 tn:ecritPar tn:Lukas ; tn:portesur tn:AmphitheatreElJem ; tn:note 5 ; tn:commentaire "Impressionnant" .
+tn:Avis4 tn:ecritPar tn:Ines  ; tn:portesur tn:DarYasmina ; tn:note 3 ; tn:commentaire "Calme mais loin du centre" .
+tn:Avis5 tn:ecritPar tn:Yuki  ; tn:portesur tn:GrandeMosqueeKairouan ; tn:note 5 ; tn:commentaire "Lieu d'une grande sérénité" .
+tn:Avis6 tn:ecritPar tn:Lukas ; tn:portesur tn:MedinaSousse ; tn:note 4 ; tn:commentaire "Souks animés" .
