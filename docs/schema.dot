@@ -1,0 +1,38 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", bgcolor="white", nodesep=0.5, ranksep=0.7, pad=0.3, splines=true,
+         label=<<B>Schéma RDFS : Tourisme et patrimoine en Tunisie</B><BR/><FONT POINT-SIZE="11">flèche noire à tête vide = rdfs:subClassOf · flèche bleue = propriété (domain → range) · sous le nom de la classe : ses propriétés à valeur littérale</FONT>>, labelloc=t, fontsize=17];
+  node [shape=box, style="rounded,filled", fillcolor="#EEF3FB", color="#3A5A8C", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=10];
+
+  Person [label="foaf:Person\n(FOAF, réutilisé)\nfoaf:name", fillcolor="#FFF2CC", color="#B8860B"];
+  Lieu [label="tn:Lieu\nrdfs:label · geo:lat · geo:long"];
+  Gouvernorat [label="tn:Gouvernorat"];
+  Ville [label="tn:Ville\npopulation"];
+  Site [label="tn:SiteTouristique\ninscritUnesco · prixEntree"];
+  Heb [label="tn:Hebergement\nprixNuit"];
+  Arch [label="tn:SiteArcheologique"]; Rel [label="tn:SiteReligieux"]; Musee [label="tn:Musee"];
+  Medina [label="tn:Medina"]; Plage [label="tn:Plage"];
+  Hotel [label="tn:Hotel\nnombreEtoiles"]; Dar [label="tn:MaisonDHotes"];
+  Touriste [label="tn:Touriste\nnationalite"]; Guide [label="tn:Guide\nlangueParlee"];
+  Circuit [label="tn:Circuit\ndureeJours"]; Avis [label="tn:Avis\nnote · commentaire"];
+
+  { rank=same; Lieu; Person; }
+  { rank=same; Gouvernorat; Ville; Site; Heb; Touriste; Guide; }
+  { rank=same; Arch; Rel; Musee; Medina; Plage; Hotel; Dar; Circuit; Avis; }
+
+  edge [dir=back, arrowtail=empty, color="#333333"];
+  Lieu -> Gouvernorat; Lieu -> Ville; Lieu -> Site; Lieu -> Heb;
+  Site -> Arch; Site -> Rel; Site -> Musee; Site -> Medina; Site -> Plage;
+  Heb -> Hotel; Heb -> Dar;
+  Person -> Touriste; Person -> Guide;
+
+  edge [dir=forward, arrowhead=normal, arrowtail=none, color="#2E6BD6", fontcolor="#2E6BD6", constraint=false];
+  Ville -> Gouvernorat [label="dansGouvernorat\n⊑ situeDans"];
+  Site -> Ville [label="seTrouveA ⊑ situeDans\n(domain Lieu)"];
+  Touriste -> Heb [label="aSejourneA\n⊑ aFrequente"];
+  Touriste -> Site [label="aVisite ⊑ aFrequente"];
+  Circuit -> Guide [label="guidePar"];
+  Circuit -> Site [label="inclut"];
+  Avis -> Touriste [label="ecritPar"];
+  Avis -> Lieu [label="portesur"];
+}
