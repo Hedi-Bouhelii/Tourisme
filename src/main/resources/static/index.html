@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Découvrir la Tunisie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Accueil">
+      <span class="brand-mark">T</span>
+      <span>TN <small>Tourisme</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-view="explorer">
+        <span class="nav-icon">⌂</span><span>Explorer</span>
+      </button>
+      <button class="nav-item" data-view="unesco">
+        <span class="nav-icon">◇</span><span>Patrimoine UNESCO</span>
+      </button>
+      <button class="nav-item" data-view="hebergements">
+        <span class="nav-icon">⌑</span><span>Hébergements</span>
+      </button>
+      <button class="nav-item" data-view="guides">
+        <span class="nav-icon">♙</span><span>Guides</span>
+      </button>
+      <button class="nav-item" data-view="gouvernorats">
+        <span class="nav-icon">◎</span><span>Gouvernorats</span>
+      </button>
+      <button class="nav-item" data-view="touristes">
+        <span class="nav-icon">♧</span><span>Voyageurs</span>
+      </button>
+    </nav>
+
+    <button class="nav-item inference-link" data-view="inference">
+      <span class="nav-icon">◫</span><span>Inférence RDFS</span>
+    </button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menu-button" aria-label="Ouvrir le menu">☰</button>
+      <div class="status"><span></span> Données RDF connectées</div>
+    </header>
+
+    <div class="content">
+      <section id="explorer" class="view active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">CARTE POSTALE DE TUNISIE</p>
+            <h1>Explorez les lieux<br>d’exception</h1>
+          </div>
+          <div class="search-panel">
+            <label for="site-type">Type de lieu</label>
+            <select id="site-type">
+              <option value="SiteTouristique">Tous les sites</option>
+              <option value="SiteArcheologique">Sites archéologiques</option>
+              <option value="SiteReligieux">Sites religieux</option>
+              <option value="Musee">Musées</option>
+              <option value="Medina">Médinas</option>
+              <option value="Plage">Plages</option>
+            </select>
+            <label class="toggle-label" for="site-inference">
+              <span>Inférence RDFS</span>
+              <input id="site-inference" type="checkbox" checked>
+              <span class="toggle"></span>
+            </label>
+            <button class="primary" id="search-sites">Rechercher</button>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">À DÉCOUVRIR</p>
+            <h2>Sites touristiques</h2>
+          </div>
+          <span id="sites-count" class="count"></span>
+        </div>
+        <div id="sites-results" class="cards-grid"></div>
+      </section>
+
+      <section id="unesco" class="view">
+        <div class="page-heading">
+          <div><p class="eyebrow">PATRIMOINE</p><h1>Sites UNESCO</h1></div>
+          <div class="inline-filter">
+            <label for="unesco-year">Inscrits avant</label>
+            <input id="unesco-year" type="number" value="2100" min="1975" max="2100">
+            <button class="primary" id="search-unesco">Afficher</button>
+          </div>
+        </div>
+        <div id="unesco-results" class="table-wrap"></div>
+      </section>
+
+      <section id="hebergements" class="view">
+        <div class="page-heading">
+          <div><p class="eyebrow">SE JOUR</p><h1>Hébergements</h1></div>
+          <div class="inline-filter">
+            <label for="price-max">Prix maximum</label>
+            <input id="price-max" type="number" value="200" min="1">
+            <label for="stars-min">Étoiles</label>
+            <select id="stars-min"><option value="0">Toutes</option><option value="3" selected>3+</option><option value="4">4+</option><option value="5">5</option></select>
+            <button class="primary" id="search-hebergements">Afficher</button>
+          </div>
+        </div>
+        <div id="hebergements-results" class="cards-grid compact"></div>
+      </section>
+
+      <section id="guides" class="view">
+        <div class="page-heading">
+          <div><p class="eyebrow">RENCONTRES</p><h1>Nos guides</h1></div>
+          <div class="inline-filter">
+            <label for="guide-language">Langue</label>
+            <input id="guide-language" value="anglais" placeholder="Ex. anglais">
+            <button class="primary" id="search-guides">Rechercher</button>
+          </div>
+        </div>
+        <div id="guides-results" class="cards-grid compact"></div>
+      </section>
+
+      <section id="gouvernorats" class="view">
+        <div class="page-heading">
+          <div><p class="eyebrow">TERRITOIRE</p><h1>Par gouvernorat</h1></div>
+          <div class="inline-filter">
+            <label for="governorate">Gouvernorat</label>
+            <select id="governorate">
+              <option value="GouvTunis">Tunis</option><option value="GouvNabeul">Nabeul</option>
+              <option value="GouvSousse">Sousse</option><option value="GouvMahdia">Mahdia</option>
+              <option value="GouvKairouan">Kairouan</option><option value="GouvBeja">Béja</option>
+              <option value="GouvMedenine">Médenine</option>
+            </select>
+            <button class="primary" id="search-governorate">Explorer</button>
+          </div>
+        </div>
+        <div id="governorate-results" class="cards-grid compact"></div>
+      </section>
+
+      <section id="touristes" class="view">
+        <div class="page-heading">
+          <div><p class="eyebrow">CARNETS DE VOYAGE</p><h1>Lieux fréquentés</h1></div>
+          <div class="inline-filter">
+            <label for="tourist">Voyageur</label>
+            <select id="tourist"><option value="Emma">Emma</option><option value="Lukas">Lukas</option><option value="Ines">Inès</option><option value="Yuki">Yuki</option></select>
+            <label class="toggle-label" for="tourist-inference"><span>Inférence</span><input id="tourist-inference" type="checkbox" checked><span class="toggle"></span></label>
+            <button class="primary" id="search-tourist">Afficher</button>
+          </div>
+        </div>
+        <div id="tourist-results" class="cards-grid compact"></div>
+      </section>
+
+      <section id="inference" class="view">
+        <div class="page-heading">
+          <div><p class="eyebrow">WEB SÉMANTIQUE</p><h1>Inférence RDFS</h1></div>
+        </div>
+        <div class="section-heading"><h2>Comparaison des requêtes</h2></div>
+        <div id="inference-comparison" class="comparison-grid"></div>
+        <div class="section-heading"><h2>Triplets inférés</h2></div>
+        <div id="inference-triples" class="table-wrap"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="loading" class="loading" aria-live="polite"></div>
+  <div id="toast" class="toast" role="alert"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
